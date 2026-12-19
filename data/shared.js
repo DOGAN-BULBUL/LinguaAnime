@@ -46,7 +46,7 @@ window.LINGUA_SHARED = {
       status: "ready",
       gradient: "linear-gradient(135deg, #2d3436 0%, #c0392b 100%)",
       badge: "İsyan Komutanı",
-      description: "Demir Senato mahkemesi, zehirli ziyafet, Kael'in gerçek baba çıkışı, Vael ile ittifak ve Kael'in düşüşü! (Set 1–15: 450 kelime oynanabilir • Set 16–37 Yakında)"
+      description: "Demir Senato, Kael'in düşüşü, akademideki köstebek, kızıl alay ve Vael'in büyük itirafı! (Set 1–30: 900 kelime oynanabilir • Set 31–37 Yakında)"
     },
     {
       id: "B2",
