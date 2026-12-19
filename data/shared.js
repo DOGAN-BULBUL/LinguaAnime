@@ -34,7 +34,7 @@ window.LINGUA_SHARED = {
       status: "ready",
       gradient: "linear-gradient(135deg, #4a148c 0%, #7f1d1d 100%)",
       badge: "Kılıç Avcısı",
-      description: "Yıkık şehirlere dış sefer, infaz emri, Denek Sıfır, Eldor Harabeleri ve Kül Paktı! (Set 1–15: 450 kelime oynanabilir • Set 16–30 Yakında)"
+      description: "Surların dışı, Denek Sıfır, Eldor zindanı, kara gemi, kuşatma ve Blackwall'un çöküşü! (30 set × 30 = 900 kelime TAMAMEN HAZIR)"
     },
     {
       id: "B1",
