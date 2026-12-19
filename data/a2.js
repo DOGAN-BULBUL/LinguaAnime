@@ -427,6 +427,7 @@
     status: "ready",
     targetWords: 900,
     targetSets: 30,
+    _helpers: { makePlayableSet },
     sets: [...playableSets, ...soonSets]
   };
 })();
