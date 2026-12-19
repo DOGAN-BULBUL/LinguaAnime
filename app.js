@@ -1,9 +1,13 @@
-// LinguaAnime — Közlerin Kapısı (Gate of Embers) Interactive Application
-// 4-Step Flow per 30-Word Set: 1) Kelime Ezberi (3D Cards) → 2) Günlük Cümleler → 3) Hızlı Test (8) → 4) Hikaye Bölümü
+// LinguaAnime — Kül ve Demir (Ash & Iron) Interactive Application
+// Multi-level 4-Step Flow (A1: 20 sets / 600 words | A2: Sets 1–5 / 150 words playable + Sets 6–30 roadmap)
 
 const STORAGE_KEY = "lingua_anime_ash_iron_v3";
 const SHARED = window.LINGUA_SHARED;
 const A1_SETS = window.LINGUA_A1.sets;
+const A2_ALL_SETS = window.LINGUA_A2.sets;
+const A2_PLAYABLE = A2_ALL_SETS.filter((s) => s.status === "ready");
+const ALL_PLAYABLE_SETS = [...A1_SETS, ...A2_PLAYABLE];
+
 const LEVEL_ROADMAPS = {
   A2: window.LINGUA_A2,
   B1: window.LINGUA_B1,
@@ -39,12 +43,11 @@ let quizScore = 0;
 let quizAnswered = false;
 let compAnswers = {};
 
-// Build fast lookup dictionary (words + structure words + proper nouns)
 const WORD_DICT = buildDictionary();
 
 function buildDictionary() {
   const dict = {};
-  A1_SETS.forEach((set) => {
+  ALL_PLAYABLE_SETS.forEach((set) => {
     set.words.forEach((w) => {
       dict[w.en.toLowerCase()] = {
         en: w.en,
@@ -75,7 +78,7 @@ function buildDictionary() {
     not: "değil", no: "hayır", yes: "evet", very: "çok", too: "da / çok", here: "burada", there: "orada", now: "şimdi", will: "-ecek", can: "-ebilmek", could: "-ebildi", would: "-erdi", should: "-meli", must: "-malı",
     who: "kim", what: "ne", where: "nerede", why: "neden", how: "nasıl", which: "hangisi",
     all: "hepsi", some: "bazı", any: "herhangi", many: "birçok", much: "çok", more: "daha fazla", most: "en çok", one: "bir", two: "iki",
-    please: "lütfen", hello: "merhaba", as: "olarak / gibi", like: "gibi / sevmek", cannot: "yapamaz", than: "-den daha", until: "-e kadar", even: "bile", ever: "hiç", once: "bir kez", well: "iyi / pekala", something: "bir şey", put: "koymak", take: "almak", broke: "kırdı", fell: "düştü", kept: "tuttu", feet: "ayaklar", real: "gerçek", great: "büyük / harika", top: "üst", ground: "yer / zemin", tonight: "bu gece", wooden: "ahşap"
+    please: "lütfen", hello: "merhaba", as: "olarak / gibi", like: "gibi", cannot: "yapamaz", than: "-den daha", until: "-e kadar", even: "bile", ever: "hiç", once: "bir kez", well: "iyi / pekala", something: "bir şey", put: "koymak", take: "almak", broke: "kırdı", fell: "düştü", kept: "tuttu", feet: "ayaklar", real: "gerçek", great: "büyük", top: "üst", ground: "yer / zemin", tonight: "bu gece", wooden: "ahşap", dead: "ölü", die: "ölmek", kill: "öldürmek", burn: "yanmak", hit: "vurmak", cut: "kesmek", gone: "gitti", left: "kaldı / sol", still: "hala", only: "sadece", back: "geri", again: "tekrar", blood: "kan", fire: "ateş", red: "kırmızı", live: "yaşamak", life: "hayat", men: "adamlar", iron: "demir", broken: "kırık", death: "ölüm", already: "çoktan", ago: "önce", came: "geldi", half: "yarım", next: "sonraki", later: "sonra", little: "küçük", low: "alçak", lie: "yatmak / yalan", lies: "yatıyor", ahead: "ileride", behind: "arkada"
   };
   Object.entries(structTr).forEach(([k, tr]) => {
     if (!dict[k]) dict[k] = { en: k, tr, meta: "Yapı kelimesi" };
@@ -181,6 +184,7 @@ function checkBadges() {
   if (state.completedSets.length >= 10) grant("set-10-done");
   if (state.perfectQuizSets.length >= 1) grant("quiz-master");
   if (A1_SETS.every((s) => state.completedSets.includes(s.id))) grant("a1-saga-done");
+  if (state.completedSets.includes("a2-s01")) grant("a2-started");
 }
 
 function speak(text, rate = 0.92) {
@@ -199,12 +203,24 @@ function speak(text, rate = 0.92) {
 }
 
 function getSet(id) {
-  return A1_SETS.find((s) => s.id === id) || A1_SETS[0];
+  return ALL_PLAYABLE_SETS.find((s) => s.id === id) || A1_SETS[0];
+}
+
+function getSetsForLevel(levelId) {
+  if (levelId === "A1") return A1_SETS;
+  if (levelId === "A2") return A2_ALL_SETS;
+  return LEVEL_ROADMAPS[levelId]?.sets || [];
+}
+
+function getPlayableForLevel(levelId) {
+  return ALL_PLAYABLE_SETS.filter((s) => s.levelId === levelId);
 }
 
 function isSetUnlocked(set) {
-  if (set.order === 1) return true;
-  const prev = A1_SETS.find((s) => s.order === set.order - 1);
+  if (set.status === "soon") return false;
+  if (set.id === "a1-s01" || set.id === "a2-s01") return true;
+  const levelPlayable = getPlayableForLevel(set.levelId);
+  const prev = levelPlayable.find((s) => s.order === set.order - 1);
   return prev ? state.completedSets.includes(prev.id) : true;
 }
 
@@ -214,6 +230,8 @@ function navigate(view, opts = {}) {
   if (opts.levelId) state.activeLevelId = opts.levelId;
   if (opts.setId) {
     state.activeSetId = opts.setId;
+    const found = getSet(opts.setId);
+    state.activeLevelId = found.levelId;
     cardIdx = 0;
     cardFlipped = false;
     sentOpenTr = {};
@@ -274,14 +292,36 @@ function tokenizeHTML(text, currentSetWords = []) {
 
 function renderStoryImage(story, set) {
   return `
-    <div class="saga-img-box" id="sagaImgBox">
+    <div class="saga-img-box">
       <img src="${story.image}" alt="${story.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
       <div class="saga-placeholder" style="display:none">
         <span>⚔️🩸</span>
         <strong>${story.title}</strong>
-        <small>Görsel slotu: <code>${story.image}</code> — Prompt <code>assets/prompts.md</code> içinde hazır (${set.title})</small>
+        <small>Görsel slotu: <code>${story.image}</code> — Kota yenilendiğinde üretilecek (${set.levelId} Set ${set.order})</small>
       </div>
     </div>
+  `;
+}
+
+function renderChapterThumb(set) {
+  return `
+    <div class="chapter-thumb">
+      <img src="${set.story.image}" alt="${set.story.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      <div class="thumb-fallback" style="display:none">
+        <span>⚔️</span>
+        ${set.levelId} Bölüm ${set.order}
+      </div>
+      <span class="thumb-tag">${set.levelId} • B${set.order}</span>
+    </div>
+  `;
+}
+
+function renderFooter() {
+  return `
+    <footer class="site-footer">
+      <span><strong>LinguaAnime</strong> — Kül ve Demir (Ash & Iron) • 750/5.000 kelime oynanabilir</span>
+      <span>İlerleme tarayıcında saklanır • <a href="https://github.com/DOGAN-BULBUL/LinguaAnime" target="_blank" rel="noopener">GitHub Repo</a></span>
+    </footer>
   `;
 }
 
@@ -290,11 +330,20 @@ function render() {
   const root = document.getElementById("appRoot");
   updateHeader();
 
-  if (state.currentView === "home") { root.innerHTML = renderHome(); bindHome(); }
-  else if (state.currentView === "level") { root.innerHTML = renderLevel(); bindLevel(); }
-  else if (state.currentView === "set") { root.innerHTML = renderSet(); bindSet(); }
-  else if (state.currentView === "saga") { root.innerHTML = renderSaga(); bindSaga(); }
-  else { root.innerHTML = renderProfile(); bindProfile(); }
+  let html = "";
+  if (state.currentView === "home") html = renderHome();
+  else if (state.currentView === "level") html = renderLevel();
+  else if (state.currentView === "set") html = renderSet();
+  else if (state.currentView === "saga") html = renderSaga();
+  else html = renderProfile();
+
+  root.innerHTML = html + renderFooter();
+
+  if (state.currentView === "home") bindHome();
+  else if (state.currentView === "level") bindLevel();
+  else if (state.currentView === "set") bindSet();
+  else if (state.currentView === "saga") bindSaga();
+  else bindProfile();
 
   root.querySelectorAll(".tok").forEach((el) => {
     el.addEventListener("click", (e) => {
@@ -308,21 +357,25 @@ function renderHome() {
   const learned = state.learnedWords.length;
   const pct5k = Math.min(100, (learned / SHARED.totalTargetWords) * 100);
   const doneSets = state.completedSets.length;
+  const totalReadyWords = ALL_PLAYABLE_SETS.length * 30;
 
   return `
     <section class="hero">
       <div>
-        <div class="hero-tag">⚔️ Karanlık Seinen Anime Sagası • 5.000 Kelime</div>
+        <div class="hero-tag">⚔️ Karanlık Seinen Anime Sagası • A1 + A2 Hazır</div>
         <h1><span>${SHARED.saga.title}</span> ile İngilizceyi Keşfet</h1>
-        <p>${SHARED.saga.tagline} Her 30 kelimelik sette <strong>4 adım</strong>: Flashcard → Günlük Cümleler → 8 Soruluk Test → Hikaye Bölümü.</p>
+        <p>${SHARED.saga.tagline} Her 30 kelimelik sette <strong>4 adım</strong>: 3D Flashcard → Günlük Cümleler → 8 Soruluk Test → Hikaye Bölümü.</p>
         <div class="hero-actions">
           <button class="btn btn-pink" id="startA1Btn">⚔️ A1 Set 1'e Başla</button>
-          <button class="btn btn-soft" id="openSagaBtn">📖 Tüm A1 Bölümleri (20)</button>
+          <button class="btn btn-primary" id="startA2Btn">🗡️ A2'ye Geç (Yeni!)</button>
+          <button class="btn btn-soft" id="openSagaBtn">📖 Bölüm Galerisi (${ALL_PLAYABLE_SETS.length})</button>
         </div>
       </div>
       <div class="hero-saga-art">
-        <small style="opacity:0.85;position:relative;z-index:1">${SHARED.saga.enTitle} • A1 (20 Bölüm)</small>
-        <strong style="font-size:1.35rem;position:relative;z-index:1">Ren, Mira, Toma & Kül Kralı Vael</strong>
+        <span class="hero-art-badge">SEİNEN • DARK FANTASY</span>
+        <img class="hero-bg-img" src="assets/a1-s05.jpg" alt="Kül ve Demir — Ren ve Mira iblise karşı" />
+        <small style="opacity:0.9;position:relative;z-index:2">${SHARED.saga.enTitle} • A1 (20 Bölüm) + A2 (5 Bölüm)</small>
+        <strong style="font-size:1.3rem;position:relative;z-index:2">Ren, Mira, Toma & Kül Kralı Vael</strong>
       </div>
     </section>
 
@@ -333,13 +386,14 @@ function renderHome() {
         <div class="progress-track"><div class="progress-fill" style="width:${Math.max(pct5k, learned ? 2 : 0)}%"></div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">A1 Tamamlanan Set</div>
-        <div class="stat-val">${doneSets} <span style="font-size:0.88rem;color:var(--text-muted)">/ ${A1_SETS.length}</span></div>
-        <div class="progress-track"><div class="progress-fill" style="width:${(doneSets / A1_SETS.length) * 100}%"></div></div>
+        <div class="stat-label">Tamamlanan Set</div>
+        <div class="stat-val">${doneSets} <span style="font-size:0.88rem;color:var(--text-muted)">/ ${ALL_PLAYABLE_SETS.length}</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${(doneSets / ALL_PLAYABLE_SETS.length) * 100}%"></div></div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Hazır Kelime</div>
-        <div class="stat-val">600</div>
+        <div class="stat-val">${totalReadyWords}</div>
+        <div style="font-size:0.78rem;color:var(--green);font-weight:700;margin-top:6px">A1 (600) + A2 (150)</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Rozetler</div>
@@ -350,14 +404,16 @@ function renderHome() {
     <div class="section-head">
       <div>
         <h2>Global Seviye Kartları (5.000 Kelime)</h2>
-        <p>A1 (600 kelime, 20 set) tamamen hazır. A2–C1 tema planları oluşturuldu, yakında doldurulacak.</p>
+        <p>A1 tamamen hazır (20 set). A2'nin ilk 5 seti (150 yeni kelime) eklendi ve oynanabilir!</p>
       </div>
     </div>
 
     <section class="levels-grid">
       ${SHARED.levels.map((lvl) => {
         const isReady = lvl.status === "ready";
-        const pct = isReady ? Math.round((doneSets / lvl.targetSets) * 100) : 0;
+        const playable = getPlayableForLevel(lvl.id);
+        const doneInLvl = playable.filter((s) => state.completedSets.includes(s.id)).length;
+        const pct = isReady && lvl.targetSets ? Math.round((doneInLvl / lvl.targetSets) * 100) : 0;
         return `
           <article class="level-card ${isReady ? "" : "coming-soon"}">
             <div class="level-top">
@@ -368,7 +424,7 @@ function renderHome() {
             <p>${lvl.description}</p>
             <div>
               <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);font-weight:600">
-                <span>${lvl.targetSets} set × 30 kelime</span>
+                <span>${isReady ? `Hazır: ${playable.length} / ${lvl.targetSets} set` : `${lvl.targetSets} set × 30 kelime`}</span>
                 <span>${isReady ? `%${pct}` : "Yakında"}</span>
               </div>
               <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${lvl.gradient}"></div></div>
@@ -387,9 +443,8 @@ function renderHome() {
 }
 
 function bindHome() {
-  document.getElementById("startA1Btn")?.addEventListener("click", () => {
-    navigate("set", { levelId: "A1", setId: "a1-s01", step: "cards" });
-  });
+  document.getElementById("startA1Btn")?.addEventListener("click", () => navigate("set", { setId: "a1-s01", step: "cards" }));
+  document.getElementById("startA2Btn")?.addEventListener("click", () => navigate("set", { setId: "a2-s01", step: "cards" }));
   document.getElementById("openSagaBtn")?.addEventListener("click", () => navigate("saga"));
   document.querySelectorAll("[data-open-level]").forEach((btn) => {
     btn.addEventListener("click", () => navigate("level", { levelId: btn.dataset.openLevel }));
@@ -398,8 +453,9 @@ function bindHome() {
 
 function renderLevel() {
   const lvl = SHARED.levels.find((l) => l.id === state.activeLevelId) || SHARED.levels[0];
+  const sets = getSetsForLevel(lvl.id);
+
   if (lvl.status !== "ready") {
-    const plan = LEVEL_ROADMAPS[lvl.id];
     return `
       <div class="back-bar">
         <button class="btn btn-soft btn-sm" id="backHomeBtn">← 5K Yol Haritasına Dön</button>
@@ -409,16 +465,13 @@ function renderLevel() {
         <div>
           <span class="level-badge" style="background:${lvl.gradient};display:inline-block;margin-bottom:8px">${lvl.id}</span>
           <h2>${lvl.title} — ${lvl.subtitle}</h2>
-          <p>${lvl.targetWords} kelime • ${lvl.targetSets} setlik tema planı (içerik onayınla doldurulacak).</p>
+          <p>${lvl.targetWords} kelime • ${lvl.targetSets} setlik tema planı.</p>
         </div>
       </div>
       <div class="sets-grid">
-        ${plan.sets.map((s) => `
+        ${sets.map((s) => `
           <article class="set-card" style="opacity:0.8">
-            <div class="level-top">
-              <span class="range-chip">Set ${s.order}</span>
-              <span class="range-chip">Yakında</span>
-            </div>
+            <div class="level-top"><span class="range-chip">Set ${s.order}</span><span class="range-chip">Yakında</span></div>
             <h3>${s.title}</h3>
             <p style="font-size:0.88rem;color:var(--text-muted)">${s.theme}</p>
           </article>
@@ -430,7 +483,7 @@ function renderLevel() {
   return `
     <div class="back-bar">
       <button class="btn btn-soft btn-sm" id="backHomeBtn">← 5K Yol Haritasına Dön</button>
-      <span class="range-chip">A1 • 20 Set • 600 Kelime</span>
+      <span class="range-chip">${lvl.id} • ${getPlayableForLevel(lvl.id).length} Hazır / ${lvl.targetSets} Set</span>
     </div>
     <div class="section-head" style="margin-bottom:22px">
       <div>
@@ -439,13 +492,23 @@ function renderLevel() {
       </div>
     </div>
     <div class="sets-grid">
-      ${A1_SETS.map((set) => {
+      ${sets.map((set) => {
+        if (set.status === "soon") {
+          return `
+            <article class="set-card" style="opacity:0.68">
+              <div class="level-top"><span class="range-chip">Set ${set.order}</span><span class="range-chip">Yakında</span></div>
+              <h3>${set.title}</h3>
+              <p style="font-size:0.88rem;color:var(--text-muted)">${set.theme}</p>
+            </article>
+          `;
+        }
         const done = state.completedSets.includes(set.id);
         const unlocked = isSetUnlocked(set);
         const learnedInSet = set.words.filter((w) => state.learnedWords.includes(w.en.toLowerCase())).length;
         const pct = Math.round((learnedInSet / 30) * 100);
         return `
           <article class="set-card ${done ? "completed" : ""}">
+            ${renderChapterThumb(set)}
             <div class="level-top">
               <span class="set-status ${done ? "done" : ""}">${done ? "✅ Tamamlandı" : unlocked ? "🔓 Açık" : "🔒 Kilitli"}</span>
               <span class="range-chip">${set.range}</span>
@@ -492,14 +555,14 @@ function renderSet() {
 
   return `
     <div class="back-bar">
-      <button class="btn btn-soft btn-sm" id="backLevelBtn">← A1 Setlerine Dön</button>
+      <button class="btn btn-soft btn-sm" id="backLevelBtn">← ${set.levelId} Setlerine Dön</button>
       <div style="display:flex;gap:8px;align-items:center">
         <span class="range-chip">${set.range}</span>
         ${done ? `<span class="set-status done">✅ Tamamlandı</span>` : ""}
       </div>
     </div>
     <div style="margin-bottom:16px">
-      <h2>${set.title}</h2>
+      <h2>${set.levelId} • ${set.title}</h2>
       <p style="color:var(--text-muted);font-size:0.92rem">${set.theme}</p>
     </div>
     <div class="mode-tabs">
@@ -637,10 +700,12 @@ function renderQuizStep(set) {
 function renderStoryStep(set) {
   const st = set.story;
   const done = state.completedSets.includes(set.id);
-  const nextSet = A1_SETS.find((s) => s.order === set.order + 1);
+  const idx = ALL_PLAYABLE_SETS.findIndex((s) => s.id === set.id);
+  const nextSet = ALL_PLAYABLE_SETS[idx + 1];
+
   return `
     <div class="reader-card">
-      <div class="strict-badge">⚔️ Kül ve Demir • Bölüm ${set.order} / ${A1_SETS.length}</div>
+      <div class="strict-badge">⚔️ Kül ve Demir • ${set.levelId} Bölüm ${set.order}</div>
       <h2>${st.title}</h2>
       <p style="color:var(--text-muted);font-size:0.88rem;margin-top:4px">Her kelimeye tıklayarak anlamını/telaffuzunu gör. <span style="color:var(--amber);font-weight:700">Altın renkli</span> özel adlarda karakter bilgisi çıkar.</p>
 
@@ -663,7 +728,7 @@ function renderStoryStep(set) {
 
       ${state.showStoryTr ? `<div class="translation-box"><strong>Türkçe Çeviri:</strong><br/>${st.tr}</div>` : ""}
 
-      <div class="cliffhanger-box">⚡ Devamı için ipucu: ${st.cliffhanger}</div>
+      <div class="cliffhanger-box">⚡ Cliffhanger: ${st.cliffhanger}</div>
 
       <div style="margin-top:22px">
         <h3>Anlama Soruları</h3>
@@ -691,8 +756,8 @@ function renderStoryStep(set) {
           ${done ? "✅ Set Tamamlandı" : `🎉 Seti Tamamla (+${set.xpReward} XP)`}
         </button>
         ${nextSet
-          ? `<button class="btn btn-pink" id="nextSetBtn">Sonraki: ${nextSet.title} →</button>`
-          : `<button class="btn btn-pink" id="finishA1Btn">👑 A1 Finali Tamam — Rozetlere Git →</button>`
+          ? `<button class="btn btn-pink" id="nextSetBtn">Sonraki: ${nextSet.levelId} ${nextSet.title} →</button>`
+          : `<button class="btn btn-pink" id="finishAllBtn">👑 Şu Anki Tüm Bölümler Tamam →</button>`
         }
       </div>
     </div>
@@ -701,7 +766,7 @@ function renderStoryStep(set) {
 
 function bindSet() {
   const set = getSet(state.activeSetId);
-  document.getElementById("backLevelBtn")?.addEventListener("click", () => navigate("level", { levelId: "A1" }));
+  document.getElementById("backLevelBtn")?.addEventListener("click", () => navigate("level", { levelId: set.levelId }));
   document.querySelectorAll(".mode-tab").forEach((btn) => {
     btn.addEventListener("click", () => navigate("set", { step: btn.dataset.step }));
   });
@@ -767,36 +832,56 @@ function bindSet() {
       set.words.forEach((w) => { const k = w.en.toLowerCase(); if (!state.learnedWords.includes(k)) state.learnedWords.push(k); });
       if (!state.completedSets.includes(set.id)) {
         state.completedSets.push(set.id);
-        addXP(set.xpReward, `${set.title} tamamlandı!`);
+        addXP(set.xpReward, `${set.levelId} ${set.title} tamamlandı!`);
       } else toast("Bu set zaten tamamlanmış.");
       render();
     });
     document.getElementById("nextSetBtn")?.addEventListener("click", () => {
-      const next = A1_SETS.find((s) => s.order === set.order + 1);
+      const idx = ALL_PLAYABLE_SETS.findIndex((s) => s.id === set.id);
+      const next = ALL_PLAYABLE_SETS[idx + 1];
       if (next) navigate("set", { setId: next.id, step: "cards" });
     });
-    document.getElementById("finishA1Btn")?.addEventListener("click", () => navigate("profile"));
+    document.getElementById("finishAllBtn")?.addEventListener("click", () => navigate("profile"));
   }
 }
 
-// ================= SAGA ARCHIVE =================
+// ================= SAGA ARCHIVE + LORE =================
 function renderSaga() {
+  const loreList = Object.values(SHARED.properNouns);
   return `
-    <div class="section-head" style="margin-bottom:22px">
+    <div class="section-head" style="margin-bottom:18px">
       <div>
         <h2>${SHARED.saga.title} (${SHARED.saga.enTitle})</h2>
-        <p>A1'deki 20 bağlantılı fantastik anime bölümü. Kilitli bölümleri de "Önizle" ile okuyabilirsin.</p>
+        <p>A1 (20 bölüm) ve A2 (5 bölüm — devamı yakında). Kilitli bölümler "Önizle" ile okunabilir.</p>
       </div>
     </div>
+
+    <div class="section-head" style="margin-bottom:12px">
+      <h3 style="font-size:1.15rem">Karakterler & Dünya Rehberi</h3>
+    </div>
+    <div class="lore-grid">
+      ${loreList.map((item) => `
+        <article class="lore-card">
+          <div class="lore-type">${item.type}</div>
+          <h4>${item.name}</h4>
+          <p>${item.desc}</p>
+        </article>
+      `).join("")}
+    </div>
+
+    <div class="section-head" style="margin-bottom:14px">
+      <h3 style="font-size:1.25rem">Bölümler (${ALL_PLAYABLE_SETS.length} oynanabilir)</h3>
+    </div>
     <div class="sets-grid">
-      ${A1_SETS.map((set) => {
+      ${ALL_PLAYABLE_SETS.map((set) => {
         const unlocked = isSetUnlocked(set);
         const done = state.completedSets.includes(set.id);
         return `
           <article class="set-card ${done ? "completed" : ""}">
+            ${renderChapterThumb(set)}
             <div class="level-top">
               <span class="set-status ${done ? "done" : ""}">${done ? "✅ Okundu" : unlocked ? "🔓 Açık" : "🔒 Kilitli"}</span>
-              <span class="range-chip">Bölüm ${set.order}</span>
+              <span class="range-chip">${set.levelId} • B${set.order}</span>
             </div>
             <h3>${set.story.title}</h3>
             <p style="font-size:0.86rem;color:var(--text-muted)">⚡ ${set.story.cliffhanger}</p>

@@ -31,10 +31,10 @@ window.LINGUA_SHARED = {
       rangeLabel: "601 – 1.500 kelime",
       targetWords: 900,
       targetSets: 30,
-      status: "soon",
-      gradient: "linear-gradient(135deg, #4a148c 0%, #1c1933 100%)",
+      status: "ready",
+      gradient: "linear-gradient(135deg, #4a148c 0%, #7f1d1d 100%)",
       badge: "Kılıç Avcısı",
-      description: "Yıkık şehirlere ilk dış sefer, ölen manga arkadaşları ve iblis kanının Ren üzerindeki ilk karanlık etkisi. (Tema planı hazır — Yakında)"
+      description: "Yıkık şehirlere dış sefer, infaz emri, kara borsa ve Mira'nın ağabeyi şoku! (Set 1–5: 150 kelime oynanabilir • Set 6–30 Yakında)"
     },
     {
       id: "B1",
@@ -145,6 +145,7 @@ window.LINGUA_SHARED = {
     { id: "set-5-done", title: "İblis Avcısı", icon: "🗡️", desc: "5 set tamamla (150 kelime)" },
     { id: "set-10-done", title: "Fırtına Hattı", icon: "⛈️", desc: "10 set tamamla (300 kelime)" },
     { id: "quiz-master", title: "Çelik Zihin", icon: "⚡", desc: "Bir testte %100 doğru yap" },
-    { id: "a1-saga-done", title: "Kül Sağkalanı", icon: "💀", desc: "A1'deki 20 setin tamamını bitir (600 kelime)" }
+    { id: "a1-saga-done", title: "Kül Sağkalanı", icon: "💀", desc: "A1'deki 20 setin tamamını bitir (600 kelime)" },
+    { id: "a2-started", title: "Sürgün Avcısı", icon: "🗡️", desc: "A2 Set 1'i tamamla (630. kelime)" }
   ]
 };
