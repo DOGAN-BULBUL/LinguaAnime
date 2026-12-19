@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaAnime — Közlerin Kapısı | 5.000 Kelime & Fantastik Anime Saga</title>
+  <meta name="description" content="5.000 İngilizce kelimeyi 30'arlık setlerle öğren, günlük cümleleri oku ve Közlerin Kapısı fantastik anime sagasını takip et." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandBtn" aria-label="Ana sayfaya dön">
+        <span class="brand-logo">🔥</span>
+        <span class="brand-text">Lingua<span>Anime</span></span>
+      </button>
+
+      <nav class="nav" id="mainNav" aria-label="Ana menü">
+        <button class="nav-btn active" data-view="home">5K Yol Haritası</button>
+        <button class="nav-btn" data-view="saga">Közlerin Kapısı</button>
+        <button class="nav-btn" data-view="profile">Rozetler</button>
+      </nav>
+
+      <div class="stats-pills">
+        <div class="pill streak" title="Günlük seri">
+          <span>🔥</span>
+          <strong id="streakCount">1</strong>
+        </div>
+        <div class="pill xp" title="Toplam XP">
+          <span>⭐</span>
+          <strong id="xpCount">0</strong>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Tema değiştir" aria-label="Tema değiştir">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="appRoot">
+    <!-- Dynamic views rendered by app.js -->
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <div class="word-popover" id="wordPopover" role="dialog" aria-hidden="true">
+    <div class="popover-head">
+      <div>
+        <span class="popover-en" id="popoverEn">word</span>
+        <span class="popover-ipa" id="popoverIpa"></span>
+      </div>
+      <button class="icon-btn" id="popoverSpeak" title="Sesli dinle" aria-label="Sesli dinle">🔊</button>
+    </div>
+    <div class="popover-tr" id="popoverTr">anlamı</div>
+    <div class="popover-meta" id="popoverMeta"></div>
+  </div>
+
+  <!-- Modular level data (strictly relative paths for GitHub Pages) -->
+  <script src="data/shared.js"></script>
+  <script src="data/a1.js"></script>
+  <script src="data/a1-part2.js"></script>
+  <script src="data/a2.js"></script>
+  <script src="data/b1.js"></script>
+  <script src="data/b2.js"></script>
+  <script src="data/c1.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
