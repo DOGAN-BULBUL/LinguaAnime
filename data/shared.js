@@ -46,7 +46,7 @@ window.LINGUA_SHARED = {
       status: "ready",
       gradient: "linear-gradient(135deg, #2d3436 0%, #c0392b 100%)",
       badge: "İsyan Komutanı",
-      description: "Demir Senato, Kael'in düşüşü, akademideki köstebek, kızıl alay ve Vael'in büyük itirafı! (Set 1–30: 900 kelime oynanabilir • Set 31–37 Yakında)"
+      description: "Demir Senato, Kael'in düşüşü, akademideki köstebek, Vael'in itirafı ve Yarık Mimarı'nın uyanışı! (37 set × 30 = 1.110 kelime TAMAMEN HAZIR)"
     },
     {
       id: "B2",

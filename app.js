@@ -323,7 +323,7 @@ function renderChapterThumb(set) {
 function renderFooter() {
   return `
     <footer class="site-footer">
-      <span><strong>LinguaAnime</strong> — Kül ve Demir (Ash & Iron) • 2.400/5.000 kelime oynanabilir</span>
+      <span><strong>LinguaAnime</strong> — Kül ve Demir (Ash & Iron) • 2.610/5.000 kelime oynanabilir</span>
       <span>İlerleme tarayıcında saklanır • <a href="https://github.com/DOGAN-BULBUL/LinguaAnime" target="_blank" rel="noopener">GitHub Repo</a></span>
     </footer>
   `;
@@ -378,7 +378,7 @@ function renderHome() {
       <div class="hero-saga-art">
         <span class="hero-art-badge">SEİNEN • DARK FANTASY</span>
         <img class="hero-bg-img" src="assets/a1-s05.jpg" alt="Kül ve Demir — Ren ve Mira iblise karşı" />
-        <small style="opacity:0.9;position:relative;z-index:2">${SHARED.saga.enTitle} • A1 (20) + A2 (30) + B1 (30 Bölüm)</small>
+        <small style="opacity:0.9;position:relative;z-index:2">${SHARED.saga.enTitle} • A1 (20) + A2 (30) + B1 (37 Bölüm)</small>
         <strong style="font-size:1.3rem;position:relative;z-index:2">Ren, Mira, Toma & Kül Kralı Vael</strong>
       </div>
     </section>
@@ -397,7 +397,7 @@ function renderHome() {
       <div class="stat-card">
         <div class="stat-label">Hazır Kelime</div>
         <div class="stat-val">${totalReadyWords}</div>
-        <div style="font-size:0.78rem;color:var(--green);font-weight:700;margin-top:6px">A1 (600) + A2 (900) + B1 (900)</div>
+        <div style="font-size:0.78rem;color:var(--green);font-weight:700;margin-top:6px">A1 (600) + A2 (900) + B1 (1.110)</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Rozetler</div>
@@ -408,7 +408,7 @@ function renderHome() {
     <div class="section-head">
       <div>
         <h2>Global Seviye Kartları (5.000 Kelime)</h2>
-        <p>A1 (20 set), A2 (30 set) TAMAM! B1'in ilk 30 seti (900 kelime) eklendi — toplam 2.400 kelime!</p>
+        <p>A1 (20 set), A2 (30 set) ve B1 (37 set) TAMAMEN hazır — toplam 2.610 benzersiz kelime!</p>
       </div>
     </div>
 
@@ -856,7 +856,7 @@ function renderSaga() {
     <div class="section-head" style="margin-bottom:18px">
       <div>
         <h2>${SHARED.saga.title} (${SHARED.saga.enTitle})</h2>
-        <p>A1 (20 bölüm), A2 (30 bölüm) ve B1 (30 bölüm) — toplam 80 karanlık seinen anime bölümü!</p>
+        <p>A1 (20 bölüm), A2 (30 bölüm) ve B1 (37 bölüm) — toplam 87 karanlık seinen anime bölümü!</p>
       </div>
     </div>
 
