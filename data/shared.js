@@ -1,80 +1,79 @@
-// LinguaAnime — Shared Saga Metadata, Levels, Structure Words, Proper Nouns & Badges
+// LinguaAnime — Shared Dark Fantasy Seinen Saga Metadata: Kül ve Demir (Ash & Iron)
 
 window.LINGUA_SHARED = {
   totalTargetWords: 5000,
 
   saga: {
-    id: "gate-of-embers",
-    title: "Közlerin Kapısı",
-    enTitle: "Gate of Embers",
-    tagline: "Sıradan bir öğrenciden büyülü diyar Eldoria'nın son umuduna uzanan 5 seviyeli fantastik anime sagası.",
-    artStyle: "Modern fantasy anime illustration (crisp line art, luminous cel shading, atmospheric Makoto Shinkai sky lighting, warm ember glow vs cool indigo shadows, NO text/watermarks)."
+    id: "ash-and-iron",
+    title: "Kül ve Demir",
+    enTitle: "Ash & Iron",
+    tagline: "İblislerin yıktığı bir dünyada hayatta kalma, intikam, ihanet ve ölümüne savaş. Yetişkin karanlık fantastik anime sagası.",
+    artStyle: "Gritty seinen dark fantasy anime illustration (Attack on Titan / Berserk / Demon Slayer aesthetic, sharp ink linework, dramatic high-contrast lighting, drifting ash and ember particles, desaturated slate/indigo palette with stark crimson accents, NO cute style, NO text/watermarks)."
   },
 
   levels: [
     {
       id: "A1",
       title: "A1 Başlangıç",
-      subtitle: "Uyanış, Gümüş Orman & İlk Anahtar",
+      subtitle: "Küllerin İçinde & İlk Kan",
       rangeLabel: "1 – 600 kelime",
       targetWords: 600,
       targetSets: 20,
       status: "ready",
-      gradient: "linear-gradient(135deg, #ff6b6b 0%, #ffa94d 100%)",
-      badge: "Köz Taşıyıcısı",
-      description: "Kaito gizemli kapıdan Eldoria'ya düşer; Lyra ve yavru ejderha Ignis ile tanışıp Yıldız Akademisi'ne ulaşır. 20 set × 30 kelime tam oynanabilir!"
+      gradient: "linear-gradient(135deg, #c0392b 0%, #2c3e50 100%)",
+      badge: "Kül Sağkalanı",
+      description: "Ren'in köyü yok edilir. İlk iblisle karşılaşır, Siyah Duvar'a sığınır, ilk yoldaşını kaybeder ve gece baskınında lanetli mührü uyanır. (20 set × 30 kelime)"
     },
     {
       id: "A2",
       title: "A2 Temel",
-      subtitle: "Kayıp Krallık & İkinci Mühür",
+      subtitle: "Surların Dışı & Avcılar",
       rangeLabel: "601 – 1.500 kelime",
       targetWords: 900,
       targetSets: 30,
       status: "soon",
-      gradient: "linear-gradient(135deg, #6c5ce7 0%, #48c6ef 100%)",
-      badge: "Aurelia İzci",
-      description: "Aurelia'nın yıkılmış sarayında ikinci mühür aranır; Ignis büyür ve gölge casuslarının izi sürülür. (Tema planı hazır — Yakında)"
+      gradient: "linear-gradient(135deg, #4a148c 0%, #1c1933 100%)",
+      badge: "Kılıç Avcısı",
+      description: "Yıkık şehirlere ilk dış sefer, ölen manga arkadaşları ve iblis kanının Ren üzerindeki ilk karanlık etkisi. (Tema planı hazır — Yakında)"
     },
     {
       id: "B1",
       title: "B1 Orta",
-      subtitle: "Büyü Turnuvası & Gizli İhanet",
+      subtitle: "Birlikte Çürüme & İhanet",
       rangeLabel: "1.501 – 2.600 kelime",
       targetWords: 1100,
       targetSets: 37,
       status: "soon",
-      gradient: "linear-gradient(135deg, #00b894 0%, #55efc4 100%)",
-      badge: "Akademi Şövalyesi",
-      description: "Starfall Akademisi'nde büyük turnuva başlar, ama akademi içindeki bir hain Malrik'e bilgi sızdırır. (Tema planı hazır — Yakında)"
+      gradient: "linear-gradient(135deg, #2d3436 0%, #636e72 100%)",
+      badge: "Gölge Komutanı",
+      description: "İnsanlığın kendi içindeki ihanet, siyasi pazarlıklar ve Komutan Kael'in gizli geçmişi ortaya çıkar. (Tema planı hazır — Yakında)"
     },
     {
       id: "B2",
       title: "B2 Orta-İleri",
-      subtitle: "Kül Taç & Krallıkların İttifakı",
+      subtitle: "Kızıl Yarık & Savaş Konseyi",
       rangeLabel: "2.601 – 3.800 kelime",
       targetWords: 1200,
       targetSets: 40,
       status: "soon",
-      gradient: "linear-gradient(135deg, #f39c12 0%, #f1c40f 100%)",
-      badge: "Rün Muhafızı",
-      description: "Parçalanmış krallıklar tek bayrak altında birleşmeye çalışırken Kaito geçmişinin gerçek yüzüyle karşılaşır. (Tema planı hazır — Yakında)"
+      gradient: "linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%)",
+      badge: "Demir Yeminli",
+      description: "Büyük cephe savaşları, müttefiklerin düşüşü ve Ren'in insanlığı ile intikamı arasındaki acı seçim. (Tema planı hazır — Yakında)"
     },
     {
       id: "C1",
       title: "C1 İleri",
-      subtitle: "Son Kapı & Final Savaşı",
+      subtitle: "Kül Kralı & Son Şafak",
       rangeLabel: "3.801 – 5.000 kelime",
       targetWords: 1200,
       targetSets: 40,
       status: "soon",
-      gradient: "linear-gradient(135deg, #a55eea 0%, #eb3b5a 100%)",
-      badge: "Eldoria Efsanesi",
-      description: "Yedi kapı anahtarı birleşir, Malrik ile son yüzleşme ve dünyalar arasındaki kadim fedakarlık başlar. (Tema planı hazır — Yakında)"
+      gradient: "linear-gradient(135deg, #111827 0%, #991b1b 100%)",
+      badge: "Surların Efsanesi",
+      description: "Yarıkların ardındaki korkunç gerçek, son büyük ihanet, Vael ile ölümüne final ve ağır bedelli barış. (Tema planı hazır — Yakında)"
     }
   ],
 
-  // Yapı kelimeleri (validate.js tarafından da izin verilen temel bağlaç/edat/zamir/çekimler)
   structureWords: [
     "i", "you", "he", "she", "it", "we", "they",
     "me", "him", "her", "us", "them",
@@ -89,64 +88,63 @@ window.LINGUA_SHARED = {
     "not", "no", "yes", "very", "too", "here", "there", "now", "will", "can", "could", "would", "should", "must", "shall",
     "who", "what", "where", "why", "how", "which",
     "all", "some", "any", "many", "much", "more", "most", "one", "two",
-    "please", "hello", "as", "like", "cannot", "than", "until", "even", "ever", "once", "well", "something", "put", "take", "broke", "fell", "kept", "feet", "real", "great", "top", "ground", "tonight", "wooden"
+    "please", "hello", "as", "like", "cannot", "than", "until", "even", "ever", "once", "well", "something", "put", "take", "broke", "fell", "kept", "feet", "real", "great", "top", "ground", "tonight", "wooden", "dead", "die", "kill", "burn", "hit", "cut", "gone", "left", "still", "only", "back", "again", "blood", "fire", "red", "live", "life", "men", "iron", "broken", "death", "already", "ago", "came", "half", "next", "later", "little", "low", "lie", "lies", "ahead", "behind"
   ],
 
-  // Karakter & Özel Adlar — bilinmeyen kelime sayılmaz, tıklanınca açıklaması çıkar
   properNouns: {
-    kaito: {
-      name: "Kaito",
+    ren: {
+      name: "Ren",
       type: "Ana Karakter",
-      desc: "Sıradan bir lise öğrencisi. Yasak kapıya dokunduğunda sol elinde parlayan rün izi belirdi. Dağınık koyu saçlı, kehribar gözlü, lacivert ceketli."
+      desc: "19 yaşında. Köyü ve ailesi iblisler tarafından yok edildi. Kısa dağınık siyah saçlı, kaşında yara izi, yırtık siyah ceketli. Sağ kolunda iblis kanından doğan lanetli koyu kırmızı bir mühür taşır."
     },
-    lyra: {
-      name: "Lyra",
-      type: "Ana Karakter",
-      desc: "Yıkılan Aurelia Krallığı'ndan genç büyücü çırağı. Gümüş-beyaz örgülü saçlı, zümrüt gözlü, altın işlemeli turkuaz pelerinli. Kayıp ağabeyini arıyor."
+    mira: {
+      name: "Mira",
+      type: "Savaşçı / Kılıç Ustası",
+      desc: "Siyah Kılıç Birliği'nin soğukkanlı kılıç ustası. Kısa kül sarısı saçlı, çelik grisi gözlü, koyu kırmızı atkılı. Çift kısa kılıç taşır; merhamet değil hayatta kalma önceliğidir."
     },
-    ignis: {
-      name: "Ignis",
-      type: "Ejderha Yoldaş",
-      desc: "Kırmızı taş yumurtadan çıkan küçük köz ejderhası. Altın boynuzlu ve sıcak turuncu kanatlı. Kaito'nun rün izine bağlı."
+    toma: {
+      name: "Toma",
+      type: "Yoldaş / Kalkan Muhafızı",
+      desc: "Sınır surunda Ren ile birlikte savaşan geniş omuzlu, çatlak demir kalkanlı sadık muhafız. Sert konuşur ama arkasındakileri asla bırakmaz."
     },
-    orin: {
-      name: "Orin",
-      type: "Usta Büyücü",
-      desc: "Starfall Akademisi'nin gizemli yaşlı öğretmeni. Beyaz sakallı, pirinç gözlüklü, çivit mavisi cübbeli. Kapı'nın sırrını biliyor."
+    kael: {
+      name: "Kael",
+      type: "Komutan",
+      desc: "Siyah Duvar'ın yaşlı ve acımasız komutanı. Sol gözünde siyah bant, zırhında eski pençe izleri vardır. Birlik için herkesi feda etmeye hazır görünür; gerçek amacı karanlıktır."
     },
-    malrik: {
-      name: "Malrik",
-      type: "Ana Düşman",
-      desc: "Kül Taç'ın gölge kralı. Mor çatlaklı obsidyen zırh giyer. Eldoria'yı yutmak için yedi Kapı Anahtarı'nı arıyor."
+    vael: {
+      name: "Vael",
+      type: "Kül Kralı (Ana Düşman)",
+      desc: "Kızıl Yarık'ın lideri. Kırmızı çatlaklı siyah demir zırh ve kırık bir maske giyer. Bir zamanlar insandı; Ren'in kolundaki lanetli mührün gerçeğini bilen tek kişidir."
     },
-    eldoria: {
-      name: "Eldoria",
-      type: "Büyülü Dünya",
-      desc: "Kapı'nın ötesindeki kadim büyü diyarı. Ormanlar, uçan akademiler ve unutulmuş krallıklar barındırır."
+    eldor: {
+      name: "Eldor",
+      type: "Yıkılmış Krallık",
+      desc: "Beş yıl önce Kızıl Yarık açıldığında küle dönen eski insan krallığı."
     },
-    aurelia: {
-      name: "Aurelia",
-      type: "Kayıp Krallık",
-      desc: "Bir zamanlar ışık büyücülerinin yönettiği altın krallık. Malrik'in saldırısından sonra harabeye döndü."
+    ashveil: {
+      name: "Ashveil",
+      type: "Yok Edilen Köy",
+      desc: "Ren'in büyüdüğü sınır köyü. İlk gece iblis baskınında tamamen yakıldı."
     },
-    starfall: {
-      name: "Starfall",
-      type: "Büyü Akademisi",
-      desc: "Yıldızların altında yükselen dev akademi kulesi. Genç büyücüler burada rün ve ateş eğitimi alır."
+    blackwall: {
+      name: "Blackwall",
+      type: "Siyah Duvar / Kale",
+      desc: "İnsanlığın son eğitim kalesi ve askeri karargahı. Demir kapılar ve gözcü kuleleriyle çevrilidir."
     },
-    solmere: {
-      name: "Solmere",
-      type: "Sınır Köyü",
-      desc: "Gümüş Orman'ın kenarındaki fener ışıklı sıcak köy. Yolcuların sığınağı."
+    vaelguard: {
+      name: "Vaelguard",
+      type: "Sınır Geçidi",
+      desc: "Eski krallıktan kalan harap taş köprü ve kuzey sınırı karakolu."
     }
   },
 
   badges: [
-    { id: "first-word", title: "İlk Kıvılcım", icon: "🔥", desc: "İlk kelimeni öğren" },
-    { id: "set-1-done", title: "Kapıdan Geçen", icon: "🚪", desc: "A1 Set 1'i (30 kelime) tamamla" },
-    { id: "set-5-done", title: "Ejderha Dostu", icon: "🐉", desc: "5 set tamamla (150 kelime)" },
-    { id: "set-10-done", title: "Fırtına Yolcusu", icon: "⛈️", desc: "10 set tamamla (300 kelime)" },
-    { id: "quiz-master", title: "Keskin Zihin", icon: "⚡", desc: "Bir testte %100 doğru yap" },
-    { id: "a1-saga-done", title: "Köz Taşıyıcısı", icon: "👑", desc: "A1'deki 20 setin tamamını bitir (600 kelime)" }
+    { id: "first-word", title: "İlk Kan", icon: "🩸", desc: "İlk kelimeni öğren" },
+    { id: "set-1-done", title: "Küllerden Çıkan", icon: "⚔️", desc: "A1 Set 1'i (30 kelime) tamamla" },
+    { id: "set-5-done", title: "İblis Avcısı", icon: "🗡️", desc: "5 set tamamla (150 kelime)" },
+    { id: "set-10-done", title: "Fırtına Hattı", icon: "⛈️", desc: "10 set tamamla (300 kelime)" },
+    { id: "quiz-master", title: "Çelik Zihin", icon: "⚡", desc: "Bir testte %100 doğru yap" },
+    { id: "a1-saga-done", title: "Kül Sağkalanı", icon: "💀", desc: "A1'deki 20 setin tamamını bitir (600 kelime)" }
   ]
 };

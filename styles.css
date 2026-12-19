@@ -1282,7 +1282,7 @@ button {
 .hero-saga-art {
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #120e24 0%, #2d1b4e 50%, #9b3048 100%);
+  background: linear-gradient(135deg, #100c14 0%, #241118 50%, #6b151e 100%);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -1305,14 +1305,14 @@ button {
 }
 
 .hero-saga-art::after {
-  content: "🚪🔥🐉";
+  content: "⚔️🩸💀";
   position: absolute;
   top: 26%;
   left: 50%;
   transform: translateX(-50%);
   font-size: 3.1rem;
   letter-spacing: 8px;
-  filter: drop-shadow(0 8px 24px rgba(255, 169, 77, 0.5));
+  filter: drop-shadow(0 8px 24px rgba(192, 57, 43, 0.65));
 }
 
 @keyframes slideIn {

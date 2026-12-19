@@ -1,7 +1,7 @@
 // LinguaAnime — Közlerin Kapısı (Gate of Embers) Interactive Application
 // 4-Step Flow per 30-Word Set: 1) Kelime Ezberi (3D Cards) → 2) Günlük Cümleler → 3) Hızlı Test (8) → 4) Hikaye Bölümü
 
-const STORAGE_KEY = "lingua_anime_saga_v2";
+const STORAGE_KEY = "lingua_anime_ash_iron_v3";
 const SHARED = window.LINGUA_SHARED;
 const A1_SETS = window.LINGUA_A1.sets;
 const LEVEL_ROADMAPS = {
@@ -277,7 +277,7 @@ function renderStoryImage(story, set) {
     <div class="saga-img-box" id="sagaImgBox">
       <img src="${story.image}" alt="${story.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
       <div class="saga-placeholder" style="display:none">
-        <span>🔥🐉</span>
+        <span>⚔️🩸</span>
         <strong>${story.title}</strong>
         <small>Görsel slotu: <code>${story.image}</code> — Prompt <code>assets/prompts.md</code> içinde hazır (${set.title})</small>
       </div>
@@ -312,17 +312,17 @@ function renderHome() {
   return `
     <section class="hero">
       <div>
-        <div class="hero-tag">🔥 Fantastik Anime Sagası • 5.000 Kelime Yol Haritası</div>
+        <div class="hero-tag">⚔️ Karanlık Seinen Anime Sagası • 5.000 Kelime</div>
         <h1><span>${SHARED.saga.title}</span> ile İngilizceyi Keşfet</h1>
         <p>${SHARED.saga.tagline} Her 30 kelimelik sette <strong>4 adım</strong>: Flashcard → Günlük Cümleler → 8 Soruluk Test → Hikaye Bölümü.</p>
         <div class="hero-actions">
-          <button class="btn btn-pink" id="startA1Btn">🔥 A1 Set 1'e Başla</button>
+          <button class="btn btn-pink" id="startA1Btn">⚔️ A1 Set 1'e Başla</button>
           <button class="btn btn-soft" id="openSagaBtn">📖 Tüm A1 Bölümleri (20)</button>
         </div>
       </div>
       <div class="hero-saga-art">
         <small style="opacity:0.85;position:relative;z-index:1">${SHARED.saga.enTitle} • A1 (20 Bölüm)</small>
-        <strong style="font-size:1.35rem;position:relative;z-index:1">Kaito, Lyra & Ignis'in Yolculuğu</strong>
+        <strong style="font-size:1.35rem;position:relative;z-index:1">Ren, Mira, Toma & Kül Kralı Vael</strong>
       </div>
     </section>
 
@@ -640,7 +640,7 @@ function renderStoryStep(set) {
   const nextSet = A1_SETS.find((s) => s.order === set.order + 1);
   return `
     <div class="reader-card">
-      <div class="strict-badge">🔥 Közlerin Kapısı • Bölüm ${set.order} / ${A1_SETS.length}</div>
+      <div class="strict-badge">⚔️ Kül ve Demir • Bölüm ${set.order} / ${A1_SETS.length}</div>
       <h2>${st.title}</h2>
       <p style="color:var(--text-muted);font-size:0.88rem;margin-top:4px">Her kelimeye tıklayarak anlamını/telaffuzunu gör. <span style="color:var(--amber);font-weight:700">Altın renkli</span> özel adlarda karakter bilgisi çıkar.</p>
 
