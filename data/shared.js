@@ -43,10 +43,10 @@ window.LINGUA_SHARED = {
       rangeLabel: "1.501 – 2.600 kelime",
       targetWords: 1100,
       targetSets: 37,
-      status: "soon",
-      gradient: "linear-gradient(135deg, #2d3436 0%, #636e72 100%)",
-      badge: "Gölge Komutanı",
-      description: "İnsanlığın kendi içindeki ihanet, siyasi pazarlıklar ve Komutan Kael'in gizli geçmişi ortaya çıkar. (Tema planı hazır — Yakında)"
+      status: "ready",
+      gradient: "linear-gradient(135deg, #2d3436 0%, #c0392b 100%)",
+      badge: "İsyan Komutanı",
+      description: "Demir Senato mahkemesi, yeraltı direnişi, kan parası ve iki cepheli iç savaş! (Set 1–5: 150 kelime oynanabilir • Set 6–37 Yakında)"
     },
     {
       id: "B2",
@@ -146,6 +146,7 @@ window.LINGUA_SHARED = {
     { id: "set-10-done", title: "Fırtına Hattı", icon: "⛈️", desc: "10 set tamamla (300 kelime)" },
     { id: "quiz-master", title: "Çelik Zihin", icon: "⚡", desc: "Bir testte %100 doğru yap" },
     { id: "a1-saga-done", title: "Kül Sağkalanı", icon: "💀", desc: "A1'deki 20 setin tamamını bitir (600 kelime)" },
-    { id: "a2-started", title: "Sürgün Avcısı", icon: "🗡️", desc: "A2 Set 1'i tamamla (630. kelime)" }
+    { id: "a2-started", title: "Sürgün Avcısı", icon: "🗡️", desc: "A2 Set 1'i tamamla (630. kelime)" },
+    { id: "b1-started", title: "İsyan Kıvılcımı", icon: "🔥", desc: "B1 Set 1'i tamamla (1.530. kelime)" }
   ]
 };
