@@ -385,14 +385,14 @@
     })
   ];
 
-  const soonSets = Array.from({ length: 30 }, (_, i) => {
-    const order = i + 11;
+  const soonSets = Array.from({ length: 20 }, (_, i) => {
+    const order = i + 21;
     return {
       id: `b2-s${String(order).padStart(2, "0")}`,
       levelId: "B2",
       status: "soon",
       order,
-      title: order === 20 ? `Set ${order}: Krallıklar Konseyi` : order === 40 ? `Set ${order}: B2 Finali — Surların Çöküşü` : `Set ${order}: B2 Bölüm ${order}`,
+      title: order === 40 ? `Set ${order}: B2 Finali — Surların Çöküşü` : `Set ${order}: B2 Bölüm ${order}`,
       theme: "Diplomasi, savaş stratejisi, geçmişin sırları ve ahlaki ikilemler"
     };
   });

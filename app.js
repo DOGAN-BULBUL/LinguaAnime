@@ -327,7 +327,7 @@ function renderChapterThumb(set) {
 function renderFooter() {
   return `
     <footer class="site-footer">
-      <span><strong>LinguaAnime</strong> — Kül ve Demir (Ash & Iron) • 2.910/5.000 kelime oynanabilir</span>
+      <span><strong>LinguaAnime</strong> — Kül ve Demir (Ash & Iron) • 3.210/5.000 kelime oynanabilir</span>
       <span>İlerleme tarayıcında saklanır • <a href="https://github.com/DOGAN-BULBUL/LinguaAnime" target="_blank" rel="noopener">GitHub Repo</a></span>
     </footer>
   `;
@@ -382,7 +382,7 @@ function renderHome() {
       <div class="hero-saga-art">
         <span class="hero-art-badge">SEİNEN • DARK FANTASY</span>
         <img class="hero-bg-img" src="assets/a1-s05.jpg" alt="Kül ve Demir — Ren ve Mira iblise karşı" />
-        <small style="opacity:0.9;position:relative;z-index:2">${SHARED.saga.enTitle} • A1 (20) + A2 (30) + B1 (37) + B2 (10)</small>
+        <small style="opacity:0.9;position:relative;z-index:2">${SHARED.saga.enTitle} • A1 (20) + A2 (30) + B1 (37) + B2 (20)</small>
         <strong style="font-size:1.3rem;position:relative;z-index:2">Ren, Mira, Toma & Kül Kralı Vael</strong>
       </div>
     </section>

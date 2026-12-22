@@ -58,7 +58,7 @@ window.LINGUA_SHARED = {
       status: "ready",
       gradient: "linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%)",
       badge: "Demir Yeminli",
-      description: "Güney savaş lordları, diplomasi zirvesi, yeraltı Yarık Dökümhanesi, Kara Veba ve yedi gecelik kıyamet çanı! (Set 1–10: 300 kelime oynanabilir • Set 11–40 Yakında)"
+      description: "Güney savaş lordları, yeraltı Yarık Dökümhanesi, Kara Veba, Demir Köprü, Marek'in son hücumu, Kayıp Mimar ve Krallıklar Konseyi! (Set 1–20: 600 kelime oynanabilir • Set 21–40 Yakında)"
     },
     {
       id: "C1",
