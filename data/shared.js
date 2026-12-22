@@ -52,13 +52,13 @@ window.LINGUA_SHARED = {
       id: "B2",
       title: "B2 Orta-İleri",
       subtitle: "Kızıl Yarık & Savaş Konseyi",
-      rangeLabel: "2.601 – 3.800 kelime",
+      rangeLabel: "2.611 – 3.810 kelime",
       targetWords: 1200,
       targetSets: 40,
-      status: "soon",
+      status: "ready",
       gradient: "linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%)",
       badge: "Demir Yeminli",
-      description: "Büyük cephe savaşları, müttefiklerin düşüşü ve Ren'in insanlığı ile intikamı arasındaki acı seçim. (Tema planı hazır — Yakında)"
+      description: "Güney savaş lordları, diplomasi zirvesi, yeraltı Yarık Dökümhanesi, Kara Veba ve yedi gecelik kıyamet çanı! (Set 1–10: 300 kelime oynanabilir • Set 11–40 Yakında)"
     },
     {
       id: "C1",
@@ -136,6 +136,11 @@ window.LINGUA_SHARED = {
       name: "Vaelguard",
       type: "Sınır Geçidi",
       desc: "Eski krallıktan kalan harap taş köprü ve kuzey sınırı karakolu."
+    },
+    marek: {
+      name: "Marek",
+      type: "Güney Savaş Lordu",
+      desc: "Kızıl çöl sınırını ve güney lejyonlarını demir yumrukla yöneten acımasız savaş lordu."
     }
   },
 
@@ -147,6 +152,7 @@ window.LINGUA_SHARED = {
     { id: "quiz-master", title: "Çelik Zihin", icon: "⚡", desc: "Bir testte %100 doğru yap" },
     { id: "a1-saga-done", title: "Kül Sağkalanı", icon: "💀", desc: "A1'deki 20 setin tamamını bitir (600 kelime)" },
     { id: "a2-started", title: "Sürgün Avcısı", icon: "🗡️", desc: "A2 Set 1'i tamamla (630. kelime)" },
-    { id: "b1-started", title: "İsyan Kıvılcımı", icon: "🔥", desc: "B1 Set 1'i tamamla (1.530. kelime)" }
+    { id: "b1-started", title: "İsyan Kıvılcımı", icon: "🔥", desc: "B1 Set 1'i tamamla (1.530. kelime)" },
+    { id: "b2-started", title: "Güney Cephesi", icon: "⚔️", desc: "B2 Set 1'i tamamla (2.640. kelime)" }
   ]
 };

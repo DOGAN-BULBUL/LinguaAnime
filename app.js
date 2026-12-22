@@ -8,7 +8,9 @@ const A2_ALL_SETS = window.LINGUA_A2.sets;
 const A2_PLAYABLE = A2_ALL_SETS.filter((s) => s.status === "ready");
 const B1_ALL_SETS = window.LINGUA_B1.sets;
 const B1_PLAYABLE = B1_ALL_SETS.filter((s) => s.status === "ready");
-const ALL_PLAYABLE_SETS = [...A1_SETS, ...A2_PLAYABLE, ...B1_PLAYABLE];
+const B2_ALL_SETS = window.LINGUA_B2.sets;
+const B2_PLAYABLE = B2_ALL_SETS.filter((s) => s.status === "ready");
+const ALL_PLAYABLE_SETS = [...A1_SETS, ...A2_PLAYABLE, ...B1_PLAYABLE, ...B2_PLAYABLE];
 
 const LEVEL_ROADMAPS = {
   A2: window.LINGUA_A2,
@@ -188,6 +190,7 @@ function checkBadges() {
   if (A1_SETS.every((s) => state.completedSets.includes(s.id))) grant("a1-saga-done");
   if (state.completedSets.includes("a2-s01")) grant("a2-started");
   if (state.completedSets.includes("b1-s01")) grant("b1-started");
+  if (state.completedSets.includes("b2-s01")) grant("b2-started");
 }
 
 function speak(text, rate = 0.92) {
@@ -213,6 +216,7 @@ function getSetsForLevel(levelId) {
   if (levelId === "A1") return A1_SETS;
   if (levelId === "A2") return A2_ALL_SETS;
   if (levelId === "B1") return B1_ALL_SETS;
+  if (levelId === "B2") return B2_ALL_SETS;
   return LEVEL_ROADMAPS[levelId]?.sets || [];
 }
 
@@ -222,7 +226,7 @@ function getPlayableForLevel(levelId) {
 
 function isSetUnlocked(set) {
   if (set.status === "soon") return false;
-  if (set.id === "a1-s01" || set.id === "a2-s01" || set.id === "b1-s01") return true;
+  if (set.id === "a1-s01" || set.id === "a2-s01" || set.id === "b1-s01" || set.id === "b2-s01") return true;
   const levelPlayable = getPlayableForLevel(set.levelId);
   const prev = levelPlayable.find((s) => s.order === set.order - 1);
   return prev ? state.completedSets.includes(prev.id) : true;
@@ -323,7 +327,7 @@ function renderChapterThumb(set) {
 function renderFooter() {
   return `
     <footer class="site-footer">
-      <span><strong>LinguaAnime</strong> — Kül ve Demir (Ash & Iron) • 2.610/5.000 kelime oynanabilir</span>
+      <span><strong>LinguaAnime</strong> — Kül ve Demir (Ash & Iron) • 2.910/5.000 kelime oynanabilir</span>
       <span>İlerleme tarayıcında saklanır • <a href="https://github.com/DOGAN-BULBUL/LinguaAnime" target="_blank" rel="noopener">GitHub Repo</a></span>
     </footer>
   `;
@@ -378,7 +382,7 @@ function renderHome() {
       <div class="hero-saga-art">
         <span class="hero-art-badge">SEİNEN • DARK FANTASY</span>
         <img class="hero-bg-img" src="assets/a1-s05.jpg" alt="Kül ve Demir — Ren ve Mira iblise karşı" />
-        <small style="opacity:0.9;position:relative;z-index:2">${SHARED.saga.enTitle} • A1 (20) + A2 (30) + B1 (37 Bölüm)</small>
+        <small style="opacity:0.9;position:relative;z-index:2">${SHARED.saga.enTitle} • A1 (20) + A2 (30) + B1 (37) + B2 (10)</small>
         <strong style="font-size:1.3rem;position:relative;z-index:2">Ren, Mira, Toma & Kül Kralı Vael</strong>
       </div>
     </section>
@@ -397,7 +401,7 @@ function renderHome() {
       <div class="stat-card">
         <div class="stat-label">Hazır Kelime</div>
         <div class="stat-val">${totalReadyWords}</div>
-        <div style="font-size:0.78rem;color:var(--green);font-weight:700;margin-top:6px">A1 (600) + A2 (900) + B1 (1.110)</div>
+        <div style="font-size:0.78rem;color:var(--green);font-weight:700;margin-top:6px">A1+A2+B1+B2 (2.910)</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Rozetler</div>
@@ -408,7 +412,7 @@ function renderHome() {
     <div class="section-head">
       <div>
         <h2>Global Seviye Kartları (5.000 Kelime)</h2>
-        <p>A1 (20 set), A2 (30 set) ve B1 (37 set) TAMAMEN hazır — toplam 2.610 benzersiz kelime!</p>
+        <p>A1, A2 ve B1 TAMAM! B2'nin ilk 10 seti (300 kelime) eklendi — toplam 2.910 benzersiz kelime!</p>
       </div>
     </div>
 
@@ -856,7 +860,7 @@ function renderSaga() {
     <div class="section-head" style="margin-bottom:18px">
       <div>
         <h2>${SHARED.saga.title} (${SHARED.saga.enTitle})</h2>
-        <p>A1 (20 bölüm), A2 (30 bölüm) ve B1 (37 bölüm) — toplam 87 karanlık seinen anime bölümü!</p>
+        <p>A1 (20), A2 (30), B1 (37) ve B2 (10) — toplam 97 karanlık seinen anime bölümü!</p>
       </div>
     </div>
 
