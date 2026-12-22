@@ -58,7 +58,7 @@ window.LINGUA_SHARED = {
       status: "ready",
       gradient: "linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%)",
       badge: "Demir Yeminli",
-      description: "Güney savaş lordları, yeraltı Yarık Dökümhanesi, Kara Veba, Demir Köprü, Marek'in son hücumu, Kayıp Mimar ve Krallıklar Konseyi! (Set 1–20: 600 kelime oynanabilir • Set 21–40 Yakında)"
+      description: "Güney savaş lordları, Yarık Dökümhanesi, Kara Veba, Marek'in fedakarlığı, Kayıp Mimar, Vael'in dönüşü ve Surların Çöküşü! (40 set × 30 = 1.200 kelime TAMAMEN HAZIR)"
     },
     {
       id: "C1",
@@ -153,6 +153,7 @@ window.LINGUA_SHARED = {
     { id: "a1-saga-done", title: "Kül Sağkalanı", icon: "💀", desc: "A1'deki 20 setin tamamını bitir (600 kelime)" },
     { id: "a2-started", title: "Sürgün Avcısı", icon: "🗡️", desc: "A2 Set 1'i tamamla (630. kelime)" },
     { id: "b1-started", title: "İsyan Kıvılcımı", icon: "🔥", desc: "B1 Set 1'i tamamla (1.530. kelime)" },
-    { id: "b2-started", title: "Güney Cephesi", icon: "⚔️", desc: "B2 Set 1'i tamamla (2.640. kelime)" }
+    { id: "b2-started", title: "Güney Cephesi", icon: "⚔️", desc: "B2 Set 1'i tamamla (2.640. kelime)" },
+    { id: "b2-saga-done", title: "Demir Yeminli", icon: "🛡️", desc: "B2'deki 40 setin tamamını bitir (3.810 kelime)" }
   ]
 };
